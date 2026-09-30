@@ -86,14 +86,18 @@ export interface CountryConfig {
   legalDetails: CountryLegalDetail;
   seoKeywords: string[];
   aeoSummary: string;
+  aliases?: string[];
+  popularRank?: number;
 }
 
 export const COUNTRIES_REGISTRY: Record<CountryCode, CountryConfig> = {
   US: {
     code: "US",
     name: "United States",
-    localName: "United States",
+    localName: "USA (United States)",
     flag: "🇺🇸",
+    aliases: ["us", "usa", "america", "united states", "united states of america"],
+    popularRank: 1,
     defaultLocale: "en",
     supportedLocales: ["en", "es"],
     defaultCurrency: "USD",
@@ -163,8 +167,10 @@ export const COUNTRIES_REGISTRY: Record<CountryCode, CountryConfig> = {
   GB: {
     code: "GB",
     name: "United Kingdom",
-    localName: "United Kingdom",
+    localName: "UK (United Kingdom)",
     flag: "🇬🇧",
+    aliases: ["uk", "gb", "united kingdom", "britain", "great britain", "england", "scotland", "wales", "london"],
+    popularRank: 2,
     defaultLocale: "en",
     supportedLocales: ["en"],
     defaultCurrency: "GBP",
@@ -1236,7 +1242,11 @@ export const DEFAULT_COUNTRY: CountryCode = "US";
 export const COUNTRY_COOKIE_NAME = "NEXT_COUNTRY";
 
 export function getAllCountries(): CountryConfig[] {
-  return Object.values(COUNTRIES_REGISTRY);
+  return Object.values(COUNTRIES_REGISTRY).sort((a, b) => {
+    const rankA = a.popularRank ?? (a.code === "US" ? 1 : a.code === "GB" ? 2 : 99);
+    const rankB = b.popularRank ?? (b.code === "US" ? 1 : b.code === "GB" ? 2 : 99);
+    return rankA - rankB;
+  });
 }
 
 export function getCountry(code?: string | null): CountryConfig {

@@ -1534,7 +1534,11 @@ export function QuoteMaker({
                 >
                   {availableCountries.map((c) => (
                     <option key={c.code} value={c.code}>
-                      {c.flag} {c.name} ({c.defaultCurrency})
+                      {c.code === "US"
+                        ? "🇺🇸 United States (US / USA · USD $)"
+                        : c.code === "GB"
+                        ? "🇬🇧 United Kingdom (UK · GBP £)"
+                        : `${c.flag} ${c.name} (${c.defaultCurrency})`}
                     </option>
                   ))}
                 </select>

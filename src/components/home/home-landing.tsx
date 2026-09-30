@@ -7,7 +7,7 @@ import { MarketingNavbar } from "@/components/navigation/marketing-navbar";
 import { MarketingFooter } from "@/components/navigation/marketing-footer";
 import { useTranslation, useLocale } from "@/lib/i18n/context";
 import { getLocalizedPath } from "@/lib/i18n/slugs";
-import { useCountry } from "@/lib/geo";
+import { useCountry, type CountryCode } from "@/lib/geo";
 
 interface Props {
   user?: { email?: string; name?: string } | null;
@@ -15,7 +15,7 @@ interface Props {
 
 export function HomeLanding({ user }: Props) {
   const { t, locale } = useTranslation();
-  const { country } = useCountry();
+  const { country, setCountry } = useCountry();
 
   const seoLandingLink = getLocalizedPath("free-quotation-software", locale);
 
@@ -77,6 +77,41 @@ export function HomeLanding({ user }: Props) {
             <p className="text-sm text-[var(--color-muted)] mt-2">
               {t("landing.featuresSubtitle")}
             </p>
+          </div>
+
+          {/* Quick Regional Presets Bar for Homepage */}
+          <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto px-2">
+            <span className="text-xs font-semibold text-[var(--color-muted)] flex items-center gap-1.5 mr-1">
+              <Globe className="w-3.5 h-3.5 text-[var(--color-primary)]" />
+              Popular Regional Presets:
+            </span>
+            {[
+              { code: "US" as CountryCode, label: "🇺🇸 United States (USD $)" },
+              { code: "GB" as CountryCode, label: "🇬🇧 United Kingdom (GBP £)" },
+              { code: "IN" as CountryCode, label: "🇮🇳 India (INR ₹)" },
+              { code: "JP" as CountryCode, label: "🇯🇵 Japan (JPY ¥)" },
+              { code: "CA" as CountryCode, label: "🇨🇦 Canada (CAD $)" },
+              { code: "AU" as CountryCode, label: "🇦🇺 Australia (AUD $)" },
+              { code: "DE" as CountryCode, label: "🇩🇪 Germany (EUR €)" },
+              { code: "AE" as CountryCode, label: "🇦🇪 UAE (AED)" },
+            ].map((preset) => {
+              const isActive = country.code === preset.code;
+              return (
+                <button
+                  key={preset.code}
+                  type="button"
+                  onClick={() => setCountry(preset.code)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                    isActive
+                      ? "bg-[var(--color-primary)] text-white shadow-xs font-bold ring-2 ring-[var(--color-primary)]/20"
+                      : "bg-[var(--color-surface-card)] hover:bg-[var(--color-surface-soft)] text-[var(--color-ink)] border border-[var(--color-hairline)] hover:border-[var(--color-primary)]/40"
+                  }`}
+                >
+                  <span>{preset.label}</span>
+                  {isActive && <Check className="w-3 h-3 stroke-[3]" />}
+                </button>
+              );
+            })}
           </div>
 
           <div className="bg-[var(--color-surface-card)] rounded-2xl border border-[var(--color-hairline)] shadow-[var(--shadow-sm)] overflow-hidden">

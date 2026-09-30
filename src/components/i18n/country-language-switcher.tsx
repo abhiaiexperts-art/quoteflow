@@ -33,6 +33,7 @@ export function CountryLanguageSwitcher({
   const [searchQuery, setSearchQuery] = useState("");
   const modalRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const listContainerRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -50,7 +51,12 @@ export function CountryLanguageSwitcher({
     if (isOpen) {
       document.addEventListener("mousedown", handleClickOutside);
       document.addEventListener("keydown", handleKeyDown);
-      setTimeout(() => searchInputRef.current?.focus(), 50);
+      setTimeout(() => {
+        searchInputRef.current?.focus();
+        if (listContainerRef.current) {
+          listContainerRef.current.scrollTop = 0;
+        }
+      }, 50);
     }
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
@@ -121,18 +127,35 @@ export function CountryLanguageSwitcher({
     toast.success(msg);
   }
 
-  // Filter countries by search term
+  // Filter countries by search term (supporting smart aliases like "uk", "usa", "america", "britain", etc.)
   const filteredCountries = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return availableCountries;
-    return availableCountries.filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.localName.toLowerCase().includes(q) ||
-        c.code.toLowerCase().includes(q) ||
-        c.defaultCurrency.toLowerCase().includes(q) ||
-        (LOCALES_CONFIG[c.defaultLocale]?.label || "").toLowerCase().includes(q)
-    );
+    return availableCountries.filter((c) => {
+      // Direct matches
+      if (c.name.toLowerCase().includes(q)) return true;
+      if (c.localName.toLowerCase().includes(q)) return true;
+      if (c.code.toLowerCase().includes(q)) return true;
+      if (c.defaultCurrency.toLowerCase().includes(q)) return true;
+      if ((LOCALES_CONFIG[c.defaultLocale]?.label || "").toLowerCase().includes(q)) return true;
+      if (c.aliases?.some((alias) => alias.toLowerCase().includes(q))) return true;
+
+      // Common UK & US variations
+      if ((q === "uk" || q === "gb" || q === "britain" || q === "great britain" || q === "england") && c.code === "GB") {
+        return true;
+      }
+      if ((q === "us" || q === "usa" || q === "america" || q === "united states") && c.code === "US") {
+        return true;
+      }
+      if ((q === "uae" || q === "dubai" || q === "emirates") && c.code === "AE") {
+        return true;
+      }
+      if ((q === "japan" || q === "nihon" || q === "nippon" || q === "日本") && c.code === "JP") {
+        return true;
+      }
+
+      return false;
+    });
   }, [availableCountries, searchQuery]);
 
   const activeLocaleMeta = LOCALES_CONFIG[locale] || LOCALES_CONFIG.en;
@@ -343,8 +366,43 @@ export function CountryLanguageSwitcher({
             </div>
           </div>
 
+          {/* Quick Select Popular Countries Chips */}
+          <div className="px-4 sm:px-5 py-2.5 bg-[var(--color-surface-soft)]/50 border-b border-[var(--color-hairline)] flex items-center gap-1.5 overflow-x-auto text-xs no-scrollbar shrink-0">
+            <span className="text-[10px] uppercase font-bold text-[var(--color-muted)] shrink-0 mr-1 flex items-center gap-1">
+              <MapPin className="w-3 h-3 text-[var(--color-primary)]" />
+              Quick Pick:
+            </span>
+            {[
+              { code: "US", label: "🇺🇸 US / USA" },
+              { code: "GB", label: "🇬🇧 UK" },
+              { code: "IN", label: "🇮🇳 India" },
+              { code: "JP", label: "🇯🇵 Japan" },
+              { code: "CA", label: "🇨🇦 Canada" },
+              { code: "AU", label: "🇦🇺 Australia" },
+              { code: "DE", label: "🇩🇪 Germany" },
+              { code: "AE", label: "🇦🇪 UAE" },
+            ].map((item) => {
+              const isCur = country.code === item.code;
+              return (
+                <button
+                  key={item.code}
+                  type="button"
+                  onClick={() => handleSelectCountry(item.code as CountryCode)}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 transition-all cursor-pointer flex items-center gap-1.5 ${
+                    isCur
+                      ? "bg-[var(--color-primary)] text-white shadow-xs font-bold"
+                      : "bg-[var(--color-surface-card)] hover:bg-[var(--color-surface-soft)] border border-[var(--color-hairline)] text-[var(--color-ink)] hover:border-[var(--color-primary)]/40"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {isCur && <Check className="w-3 h-3 stroke-[3]" />}
+                </button>
+              );
+            })}
+          </div>
+
           {/* Countries Grid */}
-          <div className="p-4 sm:p-5 overflow-y-auto flex-1">
+          <div ref={listContainerRef} className="p-4 sm:p-5 overflow-y-auto flex-1">
             {filteredCountries.length === 0 ? (
               <div className="py-8 text-center text-xs text-[var(--color-muted)]">
                 {modalLabels.noResults}
@@ -353,6 +411,7 @@ export function CountryLanguageSwitcher({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {filteredCountries.map((c) => {
                   const isSelected = c.code === country.code;
+                  const isPriority = c.code === "US" || c.code === "GB";
                   const langMeta = LOCALES_CONFIG[c.defaultLocale] || LOCALES_CONFIG.en;
 
                   return (
@@ -363,16 +422,27 @@ export function CountryLanguageSwitcher({
                       className={`flex items-center justify-between p-3 rounded-xl border text-left transition-all cursor-pointer group ${
                         isSelected
                           ? "bg-[var(--color-primary)]/10 border-[var(--color-primary)] text-[var(--color-ink)] ring-1 ring-[var(--color-primary)]/30 shadow-xs"
+                          : isPriority
+                          ? "bg-[var(--color-surface-card)] border-[var(--color-primary)]/30 text-[var(--color-ink)] hover:border-[var(--color-primary)] hover:bg-[var(--color-surface-soft)]"
                           : "bg-[var(--color-surface-card)] border-[var(--color-hairline)] text-[var(--color-ink)] hover:border-[var(--color-primary)]/50 hover:bg-[var(--color-surface-soft)]"
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="text-2xl shrink-0 group-hover:scale-110 transition-transform">
-                          {c.flag}
-                        </span>
+                        <div className="w-10 h-10 rounded-xl bg-[var(--color-surface-soft)] border border-[var(--color-hairline)] flex flex-col items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-xs">
+                          <span className="text-xl leading-none">{c.flag}</span>
+                          <span className="text-[9px] font-mono font-bold text-[var(--color-muted)] mt-0.5 uppercase tracking-tight">
+                            {c.code === "GB" ? "UK" : c.code}
+                          </span>
+                        </div>
                         <div className="truncate">
                           <p className="text-xs font-bold text-[var(--color-ink)] truncate flex items-center gap-1.5">
-                            <span>{c.name}</span>
+                            <span>
+                              {c.code === "US"
+                                ? "United States (US / USA)"
+                                : c.code === "GB"
+                                ? "United Kingdom (UK)"
+                                : c.name}
+                            </span>
                             {c.localName && c.localName !== c.name && (
                               <span className="text-[10px] font-normal text-[var(--color-muted)] truncate">
                                 ({c.localName})
