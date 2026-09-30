@@ -1,0 +1,55 @@
+# QuoteFlow
+
+> Free quotation software, estimate generator, and proposal automation platform for small businesses, contractors, and freelancers worldwide.
+
+## Docs
+
+- [Free Quotation Software](https://quoteflow.com/free-quotation-software): Core cloud-based quotation generator with live calculations, tax breakdowns, and instant PDF download.
+- [Product Features](https://quoteflow.com/features): Complete overview of quote drafting, automatic follow-up reminders, client tracking, and e-signatures.
+- [Global Countries Directory](https://quoteflow.com/countries): Directory of 15+ country-specific quotation engines with pre-configured local taxes and currencies.
+- [Pricing & Plans](https://quoteflow.com/pricing): Free starter tier for unlimited quote drafting, and Pro tier with automated email follow-ups.
+- [Quotation Templates](https://quoteflow.com/templates): Library of free downloadable and customizable quotation templates for consulting, construction, and creative agencies.
+- [Free Quotation Generator Tool](https://quoteflow.com/tools/free-quotation-generator): Web tool allowing anyone to create and print a professional PDF quote without signing up.
+
+## Supported Countries & Tax Systems
+
+- [United States](https://quoteflow.com/countries/us): State & local Sales Tax calculation, USD ($) pricing, EIN validation, and ACH wire details.
+- [United Kingdom](https://quoteflow.com/countries/gb): HMRC-compliant 20% VAT quote generator, GBP (£) formatting, and BACS settlement.
+- [India](https://quoteflow.com/countries/in): Complete GST quotation maker with CGST (9%) + SGST (9%) or IGST (18%), HSN/SAC codes, and INR (₹).
+- [United Arab Emirates](https://quoteflow.com/countries/ae): UAE Federal Tax Authority (FTA) compliant 5% VAT quotes with 15-digit TRN and AED currency.
+- [Canada](https://quoteflow.com/countries/ca): Provincial and federal tax support for HST (13%/15%) and GST (5%), CRA Business Number, and CAD (C$).
+- [Australia](https://quoteflow.com/countries/au): ATO-compliant 10% GST quote generator, 11-digit ABN validation, AUD (A$), and PayID routing.
+- [Germany](https://quoteflow.com/countries/de): Deutscher Standard für Angebote mit 19% MwSt., USt-IdNr.-Prüfung, Euro (€) und SEPA-Überweisung.
+- [France](https://quoteflow.com/countries/fr): Devis commercial conforme DGFiP avec TVA 20%, numéro SIRET, TVA intracommunautaire et Euro (€).
+- [Italy](https://quoteflow.com/countries/it): Preventivi commerciali con scorporo IVA 22%, Partita IVA, Codice Fiscale e gestione Regime Forfettario.
+- [Spain](https://quoteflow.com/countries/es): Presupuestos profesionales con cálculo de IVA al 21%, validación de NIF/CIF y retenciones IRPF.
+- [Mexico](https://quoteflow.com/countries/mx): Cotizaciones fiscales con cálculo de 16% de IVA, validación de RFC conforme al SAT y pagos SPEI vía CLABE.
+- [Colombia](https://quoteflow.com/countries/co): Propuestas comerciales con 19% de IVA, NIT institucional ante la DIAN y pagos en pesos colombianos.
+- [Brazil](https://quoteflow.com/countries/br): Orçamentos de prestação de serviços com discriminação de ISS, validação de CNPJ/CPF e pagamento via PIX.
+- [Singapore](https://quoteflow.com/countries/sg): IRAS-compliant 9% GST quotes, Unique Entity Number (UEN) formatting, SGD (S$), and PayNow Corporate.
+- [Japan](https://quoteflow.com/countries/jp): インボイス制度（適格請求書等保存方式）対応の消費税10%見積書、登録番号（T+13桁）、日本円（¥）。
+- [Global / Cross-Border](https://quoteflow.com/countries/global): Multi-currency international proposals with reverse charge and SWIFT wire instructions.
+
+## Core Capabilities
+
+- **Automatic Multi-Jurisdiction Tax Calculations:** Automatically determines and applies state sales tax, GST, VAT, MwSt, TVA, or IVA depending on selected country.
+- **One-Click Invoicing Conversion:** Instantly transforms an approved quotation into an official invoice without re-typing line items.
+- **Automated Client Follow-up Reminders:** AI-powered scheduled email sequences that follow up courteously with clients, increasing quote closing rates by up to 47%.
+- **Legal E-Signatures with Audit Trails:** ESIGN, UETA, and eIDAS compliant digital signature capture with timestamps and IP audit logs.
+- **Client Engagement Tracking:** Real-time email and web notifications when a recipient opens, reviews, or approves your proposal.
+
+## Key Facts
+
+- **Founded:** 2025
+- **Headquarters:** San Francisco, CA & Global Remote
+- **Pricing:** Free starter tier ($0), Pro plan ($12/mo or regional equivalents), Single-quote pass ($0.99)
+- **Supported Currencies:** USD, EUR, GBP, INR, AED, CAD, AUD, MXN, BRL, COP, SGD, JPY
+- **Supported Languages:** English, Spanish, German, French, Italian, Portuguese
+- **Security & Privacy:** Cloud-encrypted audit logs, GDPR compliant, no credit card required to start drafting
+
+## Contact
+
+- **Website:** https://quoteflow.com
+- **Customer Support:** support@quoteflow.com
+- **Sales & Partnerships:** sales@quoteflow.com
+- **Twitter/X:** @QuoteFlowApp

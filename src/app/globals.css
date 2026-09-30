@@ -1,0 +1,436 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* =============================================================================
+   QuoteFlow Design System — Claude Terracotta Aesthetic
+   - Warm cream canvas for marketing (#faf9f5)
+   - Deep warm espresso canvas for dark mode (#141312)
+   - Iconic Claude Terracotta primary accent (#cc785c / #d97757 in dark)
+   - Cormorant Garamond for display headlines, Inter for crisp body
+   ============================================================================= */
+
+/* --- CSS Variables (Design Tokens) --- */
+:root {
+  color-scheme: light;
+
+  /* Brand Colors */
+  --color-primary: #cc785c;
+  --color-primary-hover: #b56348;
+  --color-primary-disabled: #e6dfd8;
+
+  /* Surface Colors */
+  --color-canvas: #faf9f5;
+  --color-surface-soft: #f5f0e8;
+  --color-sand: #f5f0e8;
+  --color-surface-card: #ffffff;
+  --color-surface-cream-strong: #ede6da;
+  --color-surface-dark: #181715;
+  --color-surface-dark-elevated: #252320;
+
+  /* Text Colors */
+  --color-ink: #141413;
+  --color-body: #3d3d3a;
+  --color-body-strong: #252523;
+  --color-muted: #6c6a64;
+  --color-muted-soft: #8e8b82;
+  --color-on-primary: #ffffff;
+  --color-on-dark: #faf9f5;
+  --color-on-dark-soft: #a09d96;
+
+  /* Semantic Colors */
+  --color-success: #388e53;
+  --color-success-bg: #edf7f0;
+  --color-warning: #d4a017;
+  --color-warning-bg: #fdf6e3;
+  --color-error: #c64545;
+  --color-error-bg: #fdf0f0;
+  --color-info: #4982a3;
+  --color-info-bg: #f0f7fb;
+
+  /* Borders */
+  --color-hairline: #e6dfd8;
+  --color-hairline-soft: #ebe6df;
+  --color-border: #e2dcce;
+
+  /* Dashboard-specific (clean workspace) */
+  --color-dash-bg: #fcfbf8;
+  --color-dash-card: #ffffff;
+  --color-dash-sidebar: #faf9f5;
+  --color-dash-border: #e6dfd8;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  /* Spacing */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-section: 96px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.05);
+  --shadow-md: 0 2px 8px rgba(20, 20, 19, 0.08);
+  --shadow-lg: 0 4px 16px rgba(20, 20, 19, 0.1);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 300ms ease;
+}
+
+/* --- Dark Mode Theme Variables --- */
+html.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Brand Colors */
+  --color-primary: #d97757;
+  --color-primary-hover: #c56545;
+  --color-primary-disabled: #3d3835;
+
+  /* Surface Colors */
+  --color-canvas: #141312;
+  --color-surface-soft: #1c1a18;
+  --color-sand: #1c1a18;
+  --color-surface-card: #22201d;
+  --color-surface-cream-strong: #2c2925;
+  --color-surface-dark: #0d0d0c;
+  --color-surface-dark-elevated: #1a1918;
+
+  /* Text Colors */
+  --color-ink: #faf9f5;
+  --color-body: #d6d3cb;
+  --color-body-strong: #f5f4ef;
+  --color-muted: #a09d96;
+  --color-muted-soft: #78756e;
+  --color-on-primary: #ffffff;
+  --color-on-dark: #faf9f5;
+  --color-on-dark-soft: #a09d96;
+
+  /* Semantic Colors */
+  --color-success: #4ade80;
+  --color-success-bg: #142e1b;
+  --color-warning: #fbbf24;
+  --color-warning-bg: #2d2410;
+  --color-error: #f87171;
+  --color-error-bg: #2f1515;
+  --color-info: #60a5fa;
+  --color-info-bg: #122238;
+
+  /* Borders */
+  --color-hairline: #2e2c29;
+  --color-hairline-soft: #252320;
+  --color-border: #383531;
+
+  /* Dashboard-specific */
+  --color-dash-bg: #141312;
+  --color-dash-card: #1c1a18;
+  --color-dash-sidebar: #181715;
+  --color-dash-border: #2e2c29;
+
+  /* Shadows for dark mode (subtle elevation depth) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.6);
+}
+
+/* --- Tailwind v4 Theme Integration --- */
+@theme inline {
+  /* Colors */
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-disabled: var(--color-primary-disabled);
+
+  --color-canvas: var(--color-canvas);
+  --color-surface-soft: var(--color-surface-soft);
+  --color-sand: var(--color-sand);
+  --color-surface-card: var(--color-surface-card);
+  --color-surface-cream-strong: var(--color-surface-cream-strong);
+  --color-surface-dark: var(--color-surface-dark);
+  --color-surface-dark-elevated: var(--color-surface-dark-elevated);
+
+  --color-ink: var(--color-ink);
+  --color-body: var(--color-body);
+  --color-body-strong: var(--color-body-strong);
+  --color-muted: var(--color-muted);
+  --color-muted-soft: var(--color-muted-soft);
+  --color-on-primary: var(--color-on-primary);
+  --color-on-dark: var(--color-on-dark);
+  --color-on-dark-soft: var(--color-on-dark-soft);
+
+  --color-success: var(--color-success);
+  --color-success-bg: var(--color-success-bg);
+  --color-warning: var(--color-warning);
+  --color-warning-bg: var(--color-warning-bg);
+  --color-error: var(--color-error);
+  --color-error-bg: var(--color-error-bg);
+  --color-info: var(--color-info);
+  --color-info-bg: var(--color-info-bg);
+
+  --color-hairline: var(--color-hairline);
+  --color-hairline-soft: var(--color-hairline-soft);
+  --color-border: var(--color-border);
+
+  --color-dash-bg: var(--color-dash-bg);
+  --color-dash-card: var(--color-dash-card);
+  --color-dash-sidebar: var(--color-dash-sidebar);
+  --color-dash-border: var(--color-dash-border);
+
+  /* Shadows */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  /* Fonts */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Cormorant Garamond", "EB Garamond", "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Border Radius */
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-pill: var(--radius-pill);
+}
+
+/* --- Base Styles --- */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-body);
+  background-color: var(--color-canvas);
+  font-size: 16px;
+  line-height: 1.55;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-ink);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Display headings use serif (marketing pages) */
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.display-sm {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+/* Caption styles */
+.caption {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+.caption-uppercase {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* --- Focus Styles (Accessibility) --- */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* --- Selection --- */
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* --- Scrollbar (subtle & dark-mode responsive) --- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-hairline);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted-soft);
+}
+
+/* --- Dark Mode Form Controls Adaptation --- */
+html.dark input:not(.quote-paper input):not([type="checkbox"]):not([type="radio"]),
+html.dark select:not(.quote-paper select),
+html.dark textarea:not(.quote-paper textarea) {
+  background-color: var(--color-surface-card);
+  color: var(--color-ink);
+  border-color: var(--color-border);
+}
+
+html.dark input:not(.quote-paper input)::placeholder,
+html.dark textarea:not(.quote-paper textarea)::placeholder {
+  color: var(--color-muted);
+}
+
+/* Native select dropdown options in dark mode */
+html.dark select option {
+  background-color: #22201d;
+  color: #faf9f5;
+}
+
+/* Dark mode radio & checkbox accents */
+html.dark input[type="radio"],
+html.dark input[type="checkbox"] {
+  accent-color: var(--color-primary);
+}
+
+/* --- Quotation Paper (Invoice / Document Preview Sheet) ---
+   The quotation paper represents physical printed stationery.
+   It must ALWAYS stay clean, high-contrast, pure document white
+   with dark ink in both Light Mode and Dark Mode. */
+.quote-paper {
+  --color-ink: #141413 !important;
+  --color-body: #3d3d3a !important;
+  --color-body-strong: #252523 !important;
+  --color-muted: #6c6a64 !important;
+  --color-muted-soft: #8e8b82 !important;
+  --color-hairline: #e6dfd8 !important;
+  --color-hairline-soft: #ebe6df !important;
+  --color-border: #e2dcce !important;
+  --color-canvas: #ffffff !important;
+  --color-surface-card: #ffffff !important;
+  --color-surface-soft: #f8f6f0 !important;
+  background-color: #ffffff !important;
+  color: #141413 !important;
+  color-scheme: light !important;
+}
+
+.quote-paper h1,
+.quote-paper h2,
+.quote-paper h3,
+.quote-paper h4,
+.quote-paper h5,
+.quote-paper h6 {
+  color: #141413 !important;
+}
+
+.quote-paper p,
+.quote-paper span:not([class*="text-"]),
+.quote-paper td:not([class*="text-"]) {
+  color: inherit;
+}
+
+.quote-paper th,
+.quote-paper td {
+  vertical-align: top;
+}
+
+.quote-paper input,
+.quote-paper select,
+.quote-paper textarea {
+  background-color: #ffffff !important;
+  color: #141413 !important;
+  border-color: #e2dcce !important;
+}
+
+/* --- Print styles for quote view --- */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* --- Mobile Responsiveness and Viewport Protections --- */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+}
+
+/* Prevent iOS Safari 16px auto-zoom on form inputs on small screens */
+@media (max-width: 640px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  input[type="date"],
+  input[type="password"],
+  input[type="tel"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Touch targets and safe area insets */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 1rem);
+}

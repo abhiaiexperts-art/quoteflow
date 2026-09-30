@@ -1,0 +1,13 @@
+name = "quoteflow-followup-cron"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+[triggers]
+crons = ["0 * * * *"] # Every hour
+
+[vars]
+SUPABASE_URL = "https://your-project.supabase.co"
+APP_URL = "https://quoteflow.app"
+# Secret keys to set in Cloudflare:
+# SUPABASE_SERVICE_ROLE_KEY
+# RESEND_API_KEY

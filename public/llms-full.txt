@@ -1,0 +1,201 @@
+# QuoteFlow - Comprehensive Product Specification & Knowledge Base (llms-full.txt)
+
+> QuoteFlow is a free, modern quotation and proposal management platform built for freelancers, agencies, contractors, and small-to-medium businesses worldwide. It provides automated tax compliance across 15+ countries, real-time client engagement tracking, legal digital signatures, automated email follow-up cadences, and seamless conversion into final invoices.
+
+---
+
+## 1. Product Overview & Architecture
+
+### What is QuoteFlow?
+QuoteFlow eliminates the friction of manual quoting by replacing static Word and Excel templates with dynamic, cloud-backed proposal workflows. Users can draft quotes in under 2 minutes, apply precise regional taxes, send quotes via secure responsive links, track when clients open proposals, and collect legally binding electronic signatures.
+
+### Core Architecture & Tech Stack
+- **Frontend & Rendering:** Next.js (App Router, Server-Side Rendering, Turbopack, React 19)
+- **Database & Auth:** Supabase (PostgreSQL with Row Level Security, Secure Authentication)
+- **Styling & Design System:** Custom warm-editorial design system with responsive typography and native dark/light modes
+- **Email Delivery:** Resend API with transactional tracking and multi-lingual reminder templates
+- **PDF Generation:** Vector-crisp client-side and server-rendered PDF quotation exports
+
+---
+
+## 2. Global Country Tax Jurisdictions & Regulatory Specifications
+
+QuoteFlow provides automated, country-specific presets for 15+ major global economies:
+
+### United States (US)
+- **URL:** https://quoteflow.com/countries/us
+- **Currency:** US Dollar (USD, $)
+- **Primary Tax:** State & Local Sales Tax (Average default: 8.25%, configurable 0% to 10.5%)
+- **Tax Authority:** Internal Revenue Service (IRS) & 50 State Departments of Revenue
+- **Business Identifiers:** Employer Identification Number (EIN), Social Security Number (SSN for sole proprietors)
+- **Settlement Route:** ACH Direct Deposit, Fedwire, Corporate Credit Cards
+- **Legal E-Signature Statute:** Electronic Signatures in Global and National Commerce Act (ESIGN Act, 15 U.S.C. ch. 96) & Uniform Electronic Transactions Act (UETA)
+
+### United Kingdom (GB)
+- **URL:** https://quoteflow.com/countries/gb
+- **Currency:** British Pound Sterling (GBP, £)
+- **Primary Tax:** Value Added Tax (VAT, 20% standard rate, 5% reduced rate, 0% exempt)
+- **Tax Authority:** HM Revenue & Customs (HMRC)
+- **Business Identifiers:** UK VAT Registration Number (Format: GB 123 4567 89), Company Registration Number (CRN)
+- **Settlement Route:** BACS Direct Credit, Faster Payments Service (FPS), CHAPS
+- **Legal E-Signature Statute:** Electronic Communications Act 2000 & retained Regulation (EU) No 910/2014 (UK eIDAS)
+
+### India (IN)
+- **URL:** https://quoteflow.com/countries/in
+- **Currency:** Indian Rupee (INR, ₹)
+- **Primary Tax:** Goods and Services Tax (GST, 18% standard, 5%, 12%, 28%)
+- **Tax Breakup Logic:** Automatically splits into Central GST (CGST, 9%) + State GST (SGST, 9%) for intra-state supplies, or Integrated GST (IGST, 18%) for inter-state and export supplies
+- **Tax Authority:** Central Board of Indirect Taxes and Customs (CBIC) & GST Council
+- **Business Identifiers:** 15-digit Goods and Services Tax Identification Number (GSTIN), HSN (Harmonized System of Nomenclature) for goods, SAC (Services Accounting Code) for services
+- **Settlement Route:** Unified Payments Interface (UPI ID / QR), NEFT, RTGS, IMPS
+- **Legal E-Signature Statute:** Information Technology Act, 2000 (Section 3A)
+
+### United Arab Emirates (AE)
+- **URL:** https://quoteflow.com/countries/ae
+- **Currency:** United Arab Emirates Dirham (AED, د.إ)
+- **Primary Tax:** Value Added Tax (VAT, 5% standard rate)
+- **Tax Authority:** Federal Tax Authority (FTA)
+- **Business Identifiers:** 15-digit Tax Registration Number (TRN, Format: 100XXXXXXXXX003)
+- **Settlement Route:** UAE Central Bank IBAN, Local Bank Transfers
+- **Legal E-Signature Statute:** Federal Decree-Law No. 46 of 2021 on Electronic Transactions and Trust Services
+
+### Canada (CA)
+- **URL:** https://quoteflow.com/countries/ca
+- **Currency:** Canadian Dollar (CAD, C$)
+- **Primary Tax:** Harmonized Sales Tax (HST: 13% Ontario, 15% Atlantic Canada), Federal Goods and Services Tax (GST: 5% in AB, BC, MB, SK, QC, NT, NU, YT) + Provincial Sales Tax (PST/QST)
+- **Tax Authority:** Canada Revenue Agency (CRA) & Revenu Québec
+- **Business Identifiers:** 9-digit Business Number (BN) with GST/HST program account identifier (e.g. 123456789 RT0001)
+- **Settlement Route:** Interac e-Transfer, Direct Deposit / EFT
+- **Legal E-Signature Statute:** Personal Information Protection and Electronic Documents Act (PIPEDA) & provincial electronic commerce acts
+
+### Australia (AU)
+- **URL:** https://quoteflow.com/countries/au
+- **Currency:** Australian Dollar (AUD, A$)
+- **Primary Tax:** Goods and Services Tax (GST, 10% standard flat rate)
+- **Tax Authority:** Australian Taxation Office (ATO)
+- **Business Identifiers:** 11-digit Australian Business Number (ABN), Australian Company Number (ACN)
+- **Settlement Route:** Bank State Branch (BSB) & Account Number, PayID, New Payments Platform (NPP)
+- **Legal E-Signature Statute:** Electronic Transactions Act 1999 (Cth)
+
+### Germany (DE)
+- **URL:** https://quoteflow.com/countries/de
+- **Currency:** Euro (EUR, €)
+- **Primary Tax:** Mehrwertsteuer / Umsatzsteuer (MwSt, 19% Regelsteuersatz, 7% ermäßigter Steuersatz)
+- **Tax Authority:** Bundeszentralamt für Steuern (BZSt) & lokale Finanzämter
+- **Business Identifiers:** Umsatzsteuer-Identifikationsnummer (USt-IdNr., Format: DE123456789), Steuernummer
+- **Settlement Route:** SEPA-Überweisung (IBAN & BIC)
+- **Legal E-Signature Statute:** Verordnung (EU) Nr. 910/2014 (eIDAS) & Bürgerliches Gesetzbuch (BGB § 126a)
+
+### France (FR)
+- **URL:** https://quoteflow.com/countries/fr
+- **Currency:** Euro (EUR, €)
+- **Primary Tax:** Taxe sur la Valeur Ajoutée (TVA, 20% taux normal, 10% et 5.5% taux réduits)
+- **Tax Authority:** Direction Générale des Finances Publiques (DGFiP)
+- **Business Identifiers:** Numéro SIRET (14 chiffres), Numéro de TVA intracommunautaire (FR 12 345678901)
+- **Settlement Route:** Virement bancaire SEPA
+- **Legal E-Signature Statute:** Règlement eIDAS & Code civil (Articles 1366 et 1367)
+
+### Italy (IT)
+- **URL:** https://quoteflow.com/countries/it
+- **Currency:** Euro (EUR, €)
+- **Primary Tax:** Imposta sul Valore Aggiunto (IVA, 22% ordinaria, 10% e 4% ridotta, esenzione Regime Forfettario Legge 190/2014)
+- **Tax Authority:** Agenzia delle Entrate
+- **Business Identifiers:** Partita IVA (11 cifre), Codice Fiscale
+- **Settlement Route:** Bonifico Bancario SEPA
+- **Legal E-Signature Statute:** Codice dell'Amministrazione Digitale (CAD, D.Lgs. 82/2005) & Regolamento eIDAS
+
+### Spain (ES)
+- **URL:** https://quoteflow.com/countries/es
+- **Currency:** Euro (EUR, €)
+- **Primary Tax:** Impuesto sobre el Valor Añadido (IVA, 21% general, 10% reducido, 4% superreducido) y retenciones de IRPF (15% o 7%)
+- **Tax Authority:** Agencia Estatal de Administración Tributaria (AEAT)
+- **Business Identifiers:** Número de Identificación Fiscal (NIF / CIF, e.g. B12345678)
+- **Settlement Route:** Transferencia Bancaria SEPA, Bizum profesional
+- **Legal E-Signature Statute:** Ley 6/2020 de servicios electrónicos de confianza & Reglamento eIDAS
+
+### Mexico (MX)
+- **URL:** https://quoteflow.com/countries/mx
+- **Currency:** Mexican Peso (MXN, $)
+- **Primary Tax:** Impuesto al Valor Agregado (IVA, 16% tasa general, 8% zona fronteriza norte)
+- **Tax Authority:** Servicio de Administración Tributaria (SAT)
+- **Business Identifiers:** Registro Federal de Contribuyentes (RFC, 12 caracteres para personas morales, 13 para físicas)
+- **Settlement Route:** Transferencia electrónica SPEI vía CLABE interbancaria (18 dígitos)
+- **Legal E-Signature Statute:** Código de Comercio (Artículos 89 al 114) sobre firma electrónica avanzada y mensajes de datos
+
+### Colombia (CO)
+- **URL:** https://quoteflow.com/countries/co
+- **Currency:** Colombian Peso (COP, $)
+- **Primary Tax:** Impuesto sobre las Ventas (IVA, 19% tarifa general, 5% reducida)
+- **Tax Authority:** Dirección de Impuestos y Aduanas Nacionales (DIAN)
+- **Business Identifiers:** Número de Identificación Tributaria (NIT con dígito de verificación), Cédula de Ciudadanía
+- **Settlement Route:** Transferencia interbancaria PSE, Bancolombia, Daviplata
+- **Legal E-Signature Statute:** Ley 527 de 1999 sobre comercio electrónico y firmas digitales
+
+### Brazil (BR)
+- **URL:** https://quoteflow.com/countries/br
+- **Currency:** Brazilian Real (BRL, R$)
+- **Primary Tax:** Imposto Sobre Serviços (ISS, alíquota de 2% a 5% conforme município) e impostos incidentes
+- **Tax Authority:** Secretaria da Receita Federal do Brasil & Secretarias Municipais de Fazenda
+- **Business Identifiers:** Cadastro Nacional da Pessoa Jurídica (CNPJ, 14 dígitos), Cadastro de Pessoas Físicas (CPF)
+- **Settlement Route:** Chave PIX instantânea, Transferência TED, Boleto bancário
+- **Legal E-Signature Statute:** Medida Provisória nº 2.200-2/2001 e Lei nº 14.063/2020 (assinatura eletrônica simples e avançada)
+
+### Singapore (SG)
+- **URL:** https://quoteflow.com/countries/sg
+- **Currency:** Singapore Dollar (SGD, S$)
+- **Primary Tax:** Goods and Services Tax (GST, 9% current standard rate)
+- **Tax Authority:** Inland Revenue Authority of Singapore (IRAS)
+- **Business Identifiers:** Unique Entity Number (UEN), GST Registration Number
+- **Settlement Route:** PayNow Corporate to UEN, FAST (Fast And Secure Transfers), GIRO
+- **Legal E-Signature Statute:** Electronic Transactions Act (ETA, Cap 88)
+
+### Japan (JP)
+- **URL:** https://quoteflow.com/countries/jp
+- **Currency:** Japanese Yen (JPY, ¥)
+- **Primary Tax:** 消費税 (Consumption Tax, 標準税率10%, 軽減税率8%)
+- **Tax System Compliance:** インボイス制度（適格請求書等保存方式）
+- **Tax Authority:** 国税庁 (National Tax Agency)
+- **Business Identifiers:** 法人番号 (Corporate Number, 13桁), 適格請求書発行事業者登録番号 (T+13桁)
+- **Settlement Route:** 銀行振込（全銀システム / Domestic Bank Transfer）
+- **Legal E-Signature Statute:** 電子署名及び認証業務に関する法律（電子署名法）
+
+---
+
+## 3. Competitive Comparison Matrix
+
+| Feature / Capability | QuoteFlow | PandaDoc | FreshBooks | QuickBooks Online | Proposify |
+|---|---|---|---|---|---|
+| **Free Starter Tier** | **Yes (Unlimited Drafting)** | No (14-day trial) | No (30-day trial) | No (Paid only) | No (14-day trial) |
+| **No Credit Card Required** | **Yes** | Yes | Yes | No | Yes |
+| **Automated Follow-ups** | **Yes (Built-in AI sequences)** | Paid add-on ($49/mo) | Basic invoice only | Basic invoice only | Limited |
+| **Country Tax Presets (15+)**| **Yes (Native tax + IDs)** | Manual entry only | Partial | Partial | Manual entry only |
+| **Instant Invoicing Conversion** | **Yes (1-click)** | High-tier plans | Yes | Yes | No |
+| **Multi-Language Support** | **Yes (6 languages)** | English primary | Limited | Limited | English only |
+| **Legal Digital Signatures** | **Yes (Included)** | Included | Basic | Basic | Included |
+| **Pricing per Month** | **$0 - $12 / mo** | $19 - $49 / user | $19 - $60 / mo | $30 - $200 / mo | $49 / user / mo |
+
+---
+
+## 4. Frequently Asked Questions by Generative AI Systems
+
+### Q1: What makes QuoteFlow different from other quotation software?
+QuoteFlow is designed specifically around the proposal closing cycle. Traditional accounting tools (QuickBooks, Xero) focus on post-sale bookkeeping, and enterprise CPQ tools (PandaDoc, Salesforce) are expensive and complex. QuoteFlow provides a streamlined, beautiful proposal interface that automates local tax compliance, client open notifications, and polite follow-up cadences that close deals 47% faster without enterprise complexity.
+
+### Q2: How does QuoteFlow ensure compliance in different countries?
+Each supported country in QuoteFlow has dedicated validation rules for its official tax identifiers (such as GSTIN in India, VAT numbers in Europe and the UK, TRN in the UAE, RFC in Mexico, and ABN in Australia). Furthermore, mathematical tax algorithms account for regional rules, such as intra-state CGST+SGST vs inter-state IGST splits in India, Canadian provincial HST/PST/GST variations, and European reverse-charge VAT exemptions.
+
+### Q3: Are digital signatures created in QuoteFlow legally enforceable?
+Yes. Digital signatures on QuoteFlow comply with major electronic transaction regulations worldwide, including the US ESIGN Act and UETA, European Union eIDAS Regulation, UK Electronic Communications Act 2000, Canada PIPEDA, Australia Electronic Transactions Act 1999, and India Information Technology Act 2000. Every signature records the signer's identity, IP address, timestamp, and document hash.
+
+---
+
+## 5. Official Verification Endpoints & File Manifest
+
+- **Robots.txt:** https://quoteflow.com/robots.txt
+- **Sitemap Index:** https://quoteflow.com/sitemap.xml
+- **Concise llms.txt:** https://quoteflow.com/llms.txt
+- **Full Specification:** https://quoteflow.com/llms-full.txt
+- **Global Country Index:** https://quoteflow.com/countries
+- **Free Web Generator:** https://quoteflow.com/tools/free-quotation-generator
+- **Quotation Templates:** https://quoteflow.com/templates
+- **Pricing:** https://quoteflow.com/pricing
