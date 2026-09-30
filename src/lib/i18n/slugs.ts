@@ -18,6 +18,7 @@ export const LOCALIZED_SLUGS: Record<string, Record<Locale, string>> = {
     "pt-BR": "/pt-br/software-de-orcamento",
     fr: "/fr/logiciel-de-devis",
     it: "/it/software-preventivi",
+    ja: "/ja/mitsumori-software",
   },
   pricing: {
     en: "/pricing",
@@ -26,6 +27,7 @@ export const LOCALIZED_SLUGS: Record<string, Record<Locale, string>> = {
     "pt-BR": "/pt-br/precos",
     fr: "/fr/tarifs",
     it: "/it/prezzi",
+    ja: "/ja/kakaku",
   },
   features: {
     en: "/features",
@@ -34,6 +36,7 @@ export const LOCALIZED_SLUGS: Record<string, Record<Locale, string>> = {
     "pt-BR": "/pt-br/recursos",
     fr: "/fr/fonctionnalites",
     it: "/it/funzionalita",
+    ja: "/ja/kino",
   },
   home: {
     en: "/",
@@ -42,6 +45,7 @@ export const LOCALIZED_SLUGS: Record<string, Record<Locale, string>> = {
     "pt-BR": "/pt-br",
     fr: "/fr",
     it: "/it",
+    ja: "/ja",
   },
 };
 

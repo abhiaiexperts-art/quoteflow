@@ -104,7 +104,9 @@ export function CountryLanguageSwitcher({
     // 5. Toast notification
     const langLabel = LOCALES_CONFIG[targetLocale]?.label || "English";
     const msg =
-      targetLocale === "pt-BR"
+      targetLocale === "ja"
+        ? `${targetConfig.flag} ${targetConfig.name} を選択しました（通貨: ${targetConfig.defaultCurrency}、言語: 日本語）`
+        : targetLocale === "pt-BR"
         ? `${targetConfig.flag} ${targetConfig.name} selecionado (Moeda: ${targetConfig.defaultCurrency}, Idioma: Português)`
         : targetLocale === "de"
         ? `${targetConfig.flag} ${targetConfig.name} ausgewählt (Währung: ${targetConfig.defaultCurrency}, Sprache: Deutsch)`
@@ -138,6 +140,15 @@ export function CountryLanguageSwitcher({
   // Localized modal labels based on active locale
   const modalLabels = useMemo(() => {
     switch (locale) {
+      case "ja":
+        return {
+          title: "国・地域を選択",
+          subtitle: "言語、通貨、消費税率、各種フォーマットが選択した国に合わせて自動的に最適化されます。",
+          searchPlaceholder: "国名、通貨、言語を検索...",
+          activeText: "選択中:",
+          noResults: "該当する国が見つかりません。",
+          buttonTitle: "国と地域・言語を変更",
+        };
       case "pt-BR":
         return {
           title: "Selecione seu País",

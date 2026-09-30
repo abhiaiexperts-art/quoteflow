@@ -186,6 +186,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.95,
     },
+    {
+      url: `${baseUrl}/ja/mitsumori-software`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
   ];
 
   // 3. Country-Aware Spanish Landing Pages

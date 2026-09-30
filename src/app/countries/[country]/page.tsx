@@ -60,8 +60,13 @@ export async function generateMetadata({ params }: CountryPageProps): Promise<Me
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://quoteflow.com";
   const canonicalUrl = `${baseUrl}/countries/${config.code.toLowerCase()}`;
 
-  const title = `Free ${config.tax.taxName} Quotation Generator ${config.name} | Online Quote Maker (${config.defaultCurrency} ${config.currencySymbol})`;
-  const description = `Create compliant business quotations in ${config.name} with automatic ${config.tax.taxName} (${config.tax.defaultRate}%), ${config.tax.taxIdLabel} verification, ${config.currencySymbol} ${config.defaultCurrency} calculations, and legal e-signatures. Instant PDF download.`;
+  const isJP = config.code === "JP";
+  const title = isJP
+    ? `【無料】見積書作成クラウド 日本・インボイス制度対応 | QuoteFlow (¥ JPY)`
+    : `Free ${config.tax.taxName} Quotation Generator ${config.name} | Online Quote Maker (${config.defaultCurrency} ${config.currencySymbol})`;
+  const description = isJP
+    ? `日本のインボイス制度（適格請求書等保存方式）に完全対応した無料見積書作成サービス。消費税10%の自動計算、登録番号（T+13桁）記載、電子署名、美しいPDF出力に対応。`
+    : `Create compliant business quotations in ${config.name} with automatic ${config.tax.taxName} (${config.tax.defaultRate}%), ${config.tax.taxIdLabel} verification, ${config.currencySymbol} ${config.defaultCurrency} calculations, and legal e-signatures. Instant PDF download.`;
 
   return {
     title,
@@ -116,45 +121,85 @@ export default async function CountryQuotationPage({ params }: CountryPageProps)
   const canonicalUrl = `${baseUrl}/countries/${config.code.toLowerCase()}`;
   const allCountries = getAllCountries();
 
+  const isJP = config.code === "JP";
+
   // Country specific FAQs for AEO & schema
-  const faqs = [
-    {
-      question: `Is a commercial quotation legally binding in ${config.name}?`,
-      answer: `In ${config.name}, a quotation becomes a legally binding contract once the recipient signs or formally accepts the terms without condition before the stated expiration date. Under ${config.legalDetails.electronicSignatureLaw}, digital signatures captured on QuoteFlow have the same legal validity as handwritten ink signatures.`,
-    },
-    {
-      question: `What mandatory details must be included in a ${config.name} quotation?`,
-      answer: `A valid commercial quotation in ${config.name} must state: (1) Seller legal business name and ${config.tax.taxIdLabel}, (2) Client legal entity information, (3) Detailed breakdown of deliverables with unit pricing in ${config.defaultCurrency} (${config.currencySymbol}), (4) Explicit ${config.tax.taxName} rate of ${config.tax.defaultRate}%, (5) Quotation date and expiration timeline (typically ${config.legalDetails.standardValidityDays} calendar days), and (6) Payment terms (${config.bankingLabel}).`,
-    },
-    {
-      question: `How does QuoteFlow handle ${config.tax.taxName} calculations for ${config.name}?`,
-      answer: `QuoteFlow automatically calculates the standard ${config.tax.taxName} rate of ${config.tax.defaultRate}% across all taxable line items. For international or cross-border clients, you can toggle tax exemptions or reverse-charge rules with a single click.`,
-    },
-    {
-      question: `Can I download the quotation as a PDF and send automated follow-ups in ${config.name}?`,
-      answer: `Yes. QuoteFlow generates high-resolution, print-ready PDF quotations formatted specifically for ${config.name} commercial standards. You can also send quotes via secure client link and let automated, courteous follow-up emails ensure you close deals up to 47% faster.`,
-    },
-  ];
+  const faqs = isJP
+    ? [
+        {
+          question: `日本において商業見積書に法的拘束力はありますか？`,
+          answer: `日本では、発行された見積書の内容を相手方が承諾・発注した時点で契約が成立し、法的な拘束力を持ちます。電子署名法に基づき、QuoteFlowで取得した電子署名や承認ログは、従来の書面・押印と同様に法的に有効です。`,
+        },
+        {
+          question: `日本の見積書に必要な記載事項は何ですか？`,
+          answer: `インボイス制度（適格請求書等保存方式）および商慣習上、(1) 発行者の名称および適格請求書登録番号（T+13桁）、(2) 取引年月日、(3) 品名・業務内容、(4) 税率ごとに区分して合計した対価の額および適用税率 (10%)、(5) 消費税額等、(6) 書類の交付を受ける事業者の名称、が求められます。`,
+        },
+        {
+          question: `QuoteFlowでは消費税や端数計算はどのように処理されますか？`,
+          answer: `QuoteFlowは、標準税率10%および軽減税率8%の自動計算に対応し、インボイス制度で定められた「1つの適格請求書につき税率ごとに1回の端数処理」ルールに厳密に準拠しています。`,
+        },
+        {
+          question: `作成した見積書はPDFダウンロードや自動フォローアップが可能ですか？`,
+          answer: `はい。国税庁の商業基準に準拠したプロ仕様の高解像度PDFを即座に出力できます。また、顧客専用リンクを共有することで、閲覧確認や成約までの丁寧なリマインド通知を自動化できます。`,
+        },
+      ]
+    : [
+        {
+          question: `Is a commercial quotation legally binding in ${config.name}?`,
+          answer: `In ${config.name}, a quotation becomes a legally binding contract once the recipient signs or formally accepts the terms without condition before the stated expiration date. Under ${config.legalDetails.electronicSignatureLaw}, digital signatures captured on QuoteFlow have the same legal validity as handwritten ink signatures.`,
+        },
+        {
+          question: `What mandatory details must be included in a ${config.name} quotation?`,
+          answer: `A valid commercial quotation in ${config.name} must state: (1) Seller legal business name and ${config.tax.taxIdLabel}, (2) Client legal entity information, (3) Detailed breakdown of deliverables with unit pricing in ${config.defaultCurrency} (${config.currencySymbol}), (4) Explicit ${config.tax.taxName} rate of ${config.tax.defaultRate}%, (5) Quotation date and expiration timeline (typically ${config.legalDetails.standardValidityDays} calendar days), and (6) Payment terms (${config.bankingLabel}).`,
+        },
+        {
+          question: `How does QuoteFlow handle ${config.tax.taxName} calculations for ${config.name}?`,
+          answer: `QuoteFlow automatically calculates the standard ${config.tax.taxName} rate of ${config.tax.defaultRate}% across all taxable line items. For international or cross-border clients, you can toggle tax exemptions or reverse-charge rules with a single click.`,
+        },
+        {
+          question: `Can I download the quotation as a PDF and send automated follow-ups in ${config.name}?`,
+          answer: `Yes. QuoteFlow generates high-resolution, print-ready PDF quotations formatted specifically for ${config.name} commercial standards. You can also send quotes via secure client link and let automated, courteous follow-up emails ensure you close deals up to 47% faster.`,
+        },
+      ];
 
   // HowTo Steps
-  const howToSteps = [
-    {
-      name: `Enter Your Business & ${config.tax.taxIdLabel} Details`,
-      text: `Fill in your registered business name, address, contact details, and local ${config.tax.taxIdLabel} (${config.tax.taxIdPlaceholder}).`,
-    },
-    {
-      name: `Add Line Items with Automatic ${config.tax.taxName} (${config.tax.defaultRate}%)`,
-      text: `List the services or products, quantities, units, and rates in ${config.defaultCurrency} (${config.currencySymbol}). The system calculates subtotal, tax, and gross totals instantly.`,
-    },
-    {
-      name: `Set ${config.bankingLabel} & Valid Expiration Terms`,
-      text: `Specify accepted settlement methods, payment milestones, and the quote validity window (standard ${config.legalDetails.standardValidityDays} days).`,
-    },
-    {
-      name: `Export Compliant PDF or Collect Digital Signature`,
-      text: `Download a pristine PDF quotation formatted to ${config.taxAuthority} commercial conventions or share a secure web link for one-click e-signature.`,
-    },
-  ];
+  const howToSteps = isJP
+    ? [
+        {
+          name: `事業者情報および登録番号 (T+13桁) の入力`,
+          text: `発行者名・屋号、連絡先住所、および適格請求書発行事業者登録番号 (${config.tax.taxIdPlaceholder}) を入力します。`,
+        },
+        {
+          name: `明細品目と消費税 (10%) の自動計算`,
+          text: `業務内容や品目名、数量、単価を入力します。税抜小計、消費税額、税込合計金額が自動で正確に計算されます。`,
+        },
+        {
+          name: `銀行振込口座および有効期限の設定`,
+          text: `お支払い先となる銀行口座（全銀フォーマット）と、見積書の有効期限（通常30日間）を設定します。`,
+        },
+        {
+          name: `インボイス準拠PDFの出力または電子承認`,
+          text: `国税庁基準に準拠した美しい見積書PDFをダウンロード、または専用リンクを発行してオンラインで電子署名・発注を受け付けます。`,
+        },
+      ]
+    : [
+        {
+          name: `Enter Your Business & ${config.tax.taxIdLabel} Details`,
+          text: `Fill in your registered business name, address, contact details, and local ${config.tax.taxIdLabel} (${config.tax.taxIdPlaceholder}).`,
+        },
+        {
+          name: `Add Line Items with Automatic ${config.tax.taxName} (${config.tax.defaultRate}%)`,
+          text: `List the services or products, quantities, units, and rates in ${config.defaultCurrency} (${config.currencySymbol}). The system calculates subtotal, tax, and gross totals instantly.`,
+        },
+        {
+          name: `Set ${config.bankingLabel} & Valid Expiration Terms`,
+          text: `Specify accepted settlement methods, payment milestones, and the quote validity window (standard ${config.legalDetails.standardValidityDays} days).`,
+        },
+        {
+          name: `Export Compliant PDF or Collect Digital Signature`,
+          text: `Download a pristine PDF quotation formatted to ${config.taxAuthority} commercial conventions or share a secure web link for one-click e-signature.`,
+        },
+      ];
 
   // Pre-configured QuoteMaker Data
   const initialQuoteData = {
@@ -196,8 +241,8 @@ export default async function CountryQuotationPage({ params }: CountryPageProps)
   });
 
   const breadcrumbs = [
-    { name: "Home", item: "/" },
-    { name: "Countries & Currencies", item: "/countries" },
+    { name: isJP ? "ホーム" : "Home", item: "/" },
+    { name: isJP ? "国と通貨" : "Countries & Currencies", item: "/countries" },
     { name: `${config.name} (${config.defaultCurrency})`, item: `/countries/${config.code.toLowerCase()}` },
   ];
 
@@ -218,14 +263,14 @@ export default async function CountryQuotationPage({ params }: CountryPageProps)
       />
 
       {/* Navigation */}
-      <MarketingNavbar badge={`${config.flag} ${config.name}`} createQuoteHref="#generator" />
+      <MarketingNavbar badge={`${config.flag} ${config.localName || config.name}`} createQuoteHref="#generator" />
 
       {/* Breadcrumb Bar */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
         <Breadcrumbs
           items={[
-            { name: "Countries", href: "/countries" },
-            { name: config.name, href: `/countries/${config.code.toLowerCase()}` },
+            { name: isJP ? "国・地域" : "Countries", href: "/countries" },
+            { name: config.localName || config.name, href: `/countries/${config.code.toLowerCase()}` },
           ]}
         />
       </div>
@@ -234,15 +279,17 @@ export default async function CountryQuotationPage({ params }: CountryPageProps)
       <section className="px-4 sm:px-6 lg:px-8 py-10 sm:py-14 max-w-4xl mx-auto text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/20 text-xs font-semibold text-[var(--color-primary)]">
           <span className="text-base">{config.flag}</span>
-          <span>{config.name} Commercial Edition · {config.defaultCurrency} ({config.currencySymbol})</span>
+          <span>{isJP ? "日本向けインボイス制度完全対応エディション" : `${config.name} Commercial Edition`} · {config.defaultCurrency} ({config.currencySymbol})</span>
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--color-ink)] leading-tight">
-          Free {config.tax.taxName} Quotation Generator for {config.name}
+          {isJP ? "日本のインボイス制度に対応した無料見積書作成ツール" : `Free ${config.tax.taxName} Quotation Generator for ${config.name}`}
         </h1>
 
         <p className="text-base sm:text-lg text-[var(--color-body)] leading-relaxed max-w-2xl mx-auto">
-          Create legally compliant quotations for {config.name} clients in seconds. Automatic {config.tax.taxName} ({config.tax.defaultRate}%) calculations, {config.tax.taxIdLabel} verification, local banking details, and legally binding e-signatures.
+          {isJP
+            ? `日本の商習慣および適格請求書等保存方式に完全準拠。消費税（10%）の自動計算、登録番号（T+13桁）の表示、銀行振込情報の明記、電子署名法に基づくオンライン承認を数分で実現します。`
+            : `Create legally compliant quotations for ${config.name} clients in seconds. Automatic ${config.tax.taxName} (${config.tax.defaultRate}%) calculations, ${config.tax.taxIdLabel} verification, local banking details, and legally binding e-signatures.`}
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -250,7 +297,7 @@ export default async function CountryQuotationPage({ params }: CountryPageProps)
             href="#generator"
             className="inline-flex items-center gap-2 h-11 px-6 rounded-[var(--radius-md)] bg-[var(--color-primary)] text-white font-semibold text-sm hover:bg-[var(--color-primary-hover)] transition-all shadow-xs"
           >
-            Launch {config.name} Generator
+            {isJP ? "無料で見積書を作成する" : `Launch ${config.name} Generator`}
             <ArrowRight className="w-4 h-4" />
           </a>
           <a
@@ -258,7 +305,7 @@ export default async function CountryQuotationPage({ params }: CountryPageProps)
             className="inline-flex items-center gap-2 h-11 px-5 rounded-[var(--radius-md)] border border-[var(--color-hairline)] bg-[var(--color-surface-card)] text-[var(--color-ink)] font-semibold text-sm hover:bg-[var(--color-surface-soft)] transition-all shadow-xs"
           >
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            Compliance & Tax Rules
+            {isJP ? "インボイス制度・税制対応基準" : "Compliance & Tax Rules"}
           </a>
         </div>
       </section>
@@ -266,8 +313,10 @@ export default async function CountryQuotationPage({ params }: CountryPageProps)
       {/* AEO Answer Box */}
       <section className="px-4 sm:px-6 lg:px-8 pb-10 max-w-4xl mx-auto">
         <AEOAnswerBox
-          question={`How to make a legally compliant quotation in ${config.name}?`}
-          definition={`To ensure commercial validity in ${config.name} under ${config.taxAuthority} rules: (1) Clearly display your business legal title and ${config.tax.taxIdLabel} (${config.tax.taxIdPlaceholder}), (2) itemize deliverables with unit costs in ${config.defaultCurrency} (${config.currencySymbol}), (3) apply the accurate ${config.tax.taxName} rate of ${config.tax.defaultRate}%, (4) state quotation issue date and ${config.legalDetails.standardValidityDays}-day validity window, and (5) include verified settlement details (${config.bankingLabel}).`}
+          question={isJP ? `日本で法的に有効な見積書を作成するには？` : `How to make a legally compliant quotation in ${config.name}?`}
+          definition={isJP
+            ? `国税庁のインボイス制度（適格請求書等保存方式）に準拠した見積書を作成するには：(1) 発行者の氏名または名称および適格請求書登録番号（${config.tax.taxIdPlaceholder}）を明記し、(2) 業務内容・品目ごとに日本円（${config.currencySymbol}）で明細を記載し、(3) 適用税率（消費税10%）および税額を正しく算出し、(4) 発行日と見積有効期限（通常${config.legalDetails.standardValidityDays}日間）を明記し、(5) お支払い条件（${config.bankingLabel}）を記載します。`
+            : `To ensure commercial validity in ${config.name} under ${config.taxAuthority} rules: (1) Clearly display your business legal title and ${config.tax.taxIdLabel} (${config.tax.taxIdPlaceholder}), (2) itemize deliverables with unit costs in ${config.defaultCurrency} (${config.currencySymbol}), (3) apply the accurate ${config.tax.taxName} rate of ${config.tax.defaultRate}%, (4) state quotation issue date and ${config.legalDetails.standardValidityDays}-day validity window, and (5) include verified settlement details (${config.bankingLabel}).`}
         />
       </section>
 
@@ -277,15 +326,15 @@ export default async function CountryQuotationPage({ params }: CountryPageProps)
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
             <h2 className="text-sm font-bold text-[var(--color-ink)]">
-              Interactive {config.name} Quote Maker ({config.defaultCurrency})
+              {isJP ? `【日本向け】即時見積書作成スタジオ（${config.defaultCurrency}）` : `Interactive ${config.name} Quote Maker (${config.defaultCurrency})`}
             </h2>
           </div>
           <span className="text-xs text-[var(--color-muted)] hidden sm:inline">
-            Preloaded with {config.name} standard tax rates & currency
+            {isJP ? `消費税10%・インボイス制度・日本円（¥）対応プリセット` : `Preloaded with ${config.name} standard tax rates & currency`}
           </span>
         </div>
 
-        <QuoteMaker initialData={initialQuoteData} />
+        <QuoteMaker initialData={initialQuoteData} initialLocale={config.defaultLocale} />
       </section>
 
       {/* Compliance & Regulatory Specification Table */}

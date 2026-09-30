@@ -5,6 +5,7 @@ export const SUPPORTED_LOCALES = [
   "pt-BR",
   "fr",
   "it",
+  "ja",
 ] as const;
 
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
@@ -90,6 +91,17 @@ export const LOCALES_CONFIG: Record<Locale, LocaleDetails> = {
     currencyLocale: "it-IT",
     flag: "🇮🇹",
   },
+  ja: {
+    code: "ja",
+    urlSlug: "ja",
+    label: "日本語",
+    nativeName: "日本語",
+    hreflang: "ja",
+    htmlLang: "ja",
+    defaultCurrency: "JPY",
+    currencyLocale: "ja-JP",
+    flag: "🇯🇵",
+  },
 };
 
 export const LOCALE_COOKIE_NAME = "NEXT_LOCALE";
@@ -107,6 +119,9 @@ export function normalizeLocale(input?: string | null): Locale {
 
   const prefix = clean.slice(0, 2).toLowerCase();
   switch (prefix) {
+    case "ja":
+    case "jp":
+      return "ja";
     case "es":
       return "es";
     case "de":

@@ -7,6 +7,7 @@ import de from "@/messages/de.json";
 import ptBR from "@/messages/pt-BR.json";
 import fr from "@/messages/fr.json";
 import it from "@/messages/it.json";
+import ja from "@/messages/ja.json";
 
 export type Messages = typeof en;
 
@@ -17,6 +18,7 @@ export const DICTIONARIES: Record<Locale, Messages> = {
   "pt-BR": ptBR,
   fr,
   it,
+  ja,
 };
 
 /**

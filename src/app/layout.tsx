@@ -38,6 +38,7 @@ export const metadata: Metadata = {
       "pt-BR": "https://quoteflow.com/pt-br",
       fr: "https://quoteflow.com/fr",
       it: "https://quoteflow.com/it",
+      ja: "https://quoteflow.com/ja",
       "x-default": "https://quoteflow.com",
     },
   },

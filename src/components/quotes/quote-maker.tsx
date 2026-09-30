@@ -63,6 +63,7 @@ export interface QuoteMakerProps {
     issueDate?: string;
     expiryDate?: string;
   };
+  initialLocale?: SupportedLocale;
   initialUser?: {
     email?: string;
     name?: string;
@@ -525,7 +526,10 @@ function getDefaultSampleItems(countryCode: CountryCode, currency: string, lang:
   let desc1 = "High-Performance Modern Web Application Development\nIncludes responsive architecture, SEO optimization, and API integration.";
   let desc2 = "UI/UX Brand Design & Interactive Prototyping";
 
-  if (lang === "es") {
+  if (lang === "ja") {
+    desc1 = "モダンWebアプリケーション受託開発・クラウド基盤構築\nレスポンシブ設計、SEO内部最適化、高速API連携、セキュリティ実装を含みます。";
+    desc2 = "UI/UXデザイン設計およびプロトタイプ制作（Figma）";
+  } else if (lang === "es") {
     desc1 = "Desarrollo de Aplicación Web Moderna de Alto Rendimiento\nIncluye arquitectura responsive, optimización SEO e integración de APIs.";
     desc2 = "Diseño de Marca UI/UX y Prototipado Interactivo";
   } else if (lang === "pt-BR") {
@@ -602,6 +606,7 @@ function getDefaultSampleItems(countryCode: CountryCode, currency: string, lang:
 
 export function QuoteMaker({ 
   initialData, 
+  initialLocale,
   initialUser, 
   customers,
   organization,
@@ -611,7 +616,9 @@ export function QuoteMaker({
   // Locale & Country Context
   const { locale: activeGlobalLocale, setLocale: setGlobalLocale } = useLocale();
   const { country: globalCountry, setCountry: setGlobalCountry, availableCountries } = useCountry();
-  const [locale, setLocale] = useState<SupportedLocale>(activeGlobalLocale || "en");
+  const [locale, setLocale] = useState<SupportedLocale>(
+    initialLocale || activeGlobalLocale || globalCountry?.defaultLocale || "en"
+  );
   const t = getTranslation(locale);
   const studio = getStudioTranslations(locale);
 
@@ -622,17 +629,35 @@ export function QuoteMaker({
   const [mobileStudioTab, setMobileStudioTab] = useState<"edit" | "preview">("edit");
 
   // Form states
+  const isJapan = globalCountry?.code === "JP" || locale === "ja" || activeGlobalLocale === "ja";
   const [customerName, setCustomerName] = useState(
-    initialData?.customerName || (isDashboard ? "" : "Acme Global Corp")
+    initialData?.customerName ||
+      (isDashboard
+        ? ""
+        : isJapan
+        ? globalCountry?.sampleClient?.name || "田中 健一 様"
+        : "Acme Global Corp")
   );
   const [customerEmail, setCustomerEmail] = useState(
-    initialData?.customerEmail || (isDashboard ? "" : "client@acme.corp")
+    initialData?.customerEmail ||
+      (isDashboard
+        ? ""
+        : isJapan
+        ? globalCountry?.sampleClient?.email || "keiri@tokyodigitalsolutions.jp"
+        : "client@acme.corp")
   );
   const [customerCompany, setCustomerCompany] = useState(
-    initialData?.customerCompany || (isDashboard ? "" : "Acme Enterprises")
+    initialData?.customerCompany ||
+      (isDashboard
+        ? ""
+        : isJapan
+        ? globalCountry?.sampleClient?.company || "株式会社東京デジタルソリューションズ 御中"
+        : "Acme Enterprises")
   );
   const [vendorName, setVendorName] = useState(
-    initialData?.vendorName || organization?.name || studio.defaultVendorName
+    initialData?.vendorName ||
+      organization?.name ||
+      (isJapan ? "株式会社クラウドソリューションズ" : studio.defaultVendorName)
   );
   const [quoteNumber, setQuoteNumber] = useState(
     initialData?.id ? `QF-${initialData.id.slice(0, 8).toUpperCase()}` : "QF-TRIAL-01"
@@ -668,7 +693,7 @@ export function QuoteMaker({
   const [items, setItems] = useState<MakerItem[]>(
     initialData?.items?.length
       ? initialData.items
-      : getDefaultSampleItems(globalCountry.code, initialCurrency, activeGlobalLocale || "en")
+      : getDefaultSampleItems(globalCountry.code, initialCurrency, activeGlobalLocale || globalCountry?.defaultLocale || "en")
   );
 
   // User authentication state
@@ -706,17 +731,31 @@ export function QuoteMaker({
       if (globalCountry.code === "IN") {
         setGstType("cgst_sgst");
       }
+      const targetLocale = globalCountry.defaultLocale;
+      if (targetLocale && targetLocale !== locale) {
+        setLocale(targetLocale);
+        setGlobalLocale(targetLocale);
+      }
       if (!initialData?.items?.length && !userEditedItemsRef.current) {
-        setItems(getDefaultSampleItems(globalCountry.code, globalCountry.defaultCurrency, locale));
+        setItems(getDefaultSampleItems(globalCountry.code, globalCountry.defaultCurrency, targetLocale || locale));
       }
       if (!initialData?.terms) {
         setTerms(globalCountry.sampleTerms);
       }
       if (!initialData?.notes) {
-        setNotes(studio.defaultNote);
+        const newStudio = getStudioTranslations(targetLocale || locale);
+        setNotes(globalCountry.sampleClient?.notes || newStudio.defaultNote);
+      }
+      if (!initialData?.customerName && !isDashboard && globalCountry.sampleClient) {
+        setCustomerName(globalCountry.sampleClient.name);
+        setCustomerEmail(globalCountry.sampleClient.email);
+        setCustomerCompany(globalCountry.sampleClient.company);
+      }
+      if (!initialData?.vendorName && !organization?.name) {
+        setVendorName(globalCountry.code === "JP" ? "株式会社クラウドソリューションズ" : studio.defaultVendorName);
       }
     }
-  }, [globalCountry.code, globalCountry.defaultCurrency, globalCountry.tax.defaultRate, globalCountry.sampleTerms, initialData, locale, studio.defaultNote]);
+  }, [globalCountry, initialData, locale, setGlobalLocale, isDashboard, organization?.name, studio.defaultVendorName]);
 
   function handleCurrencyChange(newCurrency: string) {
     setCurrency(newCurrency);
@@ -727,11 +766,20 @@ export function QuoteMaker({
       if (matchedCountry.code === "IN") {
         setGstType("cgst_sgst");
       }
+      if (matchedCountry.defaultLocale) {
+        setLocale(matchedCountry.defaultLocale);
+        setGlobalLocale(matchedCountry.defaultLocale);
+      }
       if (!initialData?.items?.length && !userEditedItemsRef.current) {
-        setItems(getDefaultSampleItems(matchedCountry.code, newCurrency, locale));
+        setItems(getDefaultSampleItems(matchedCountry.code, newCurrency, matchedCountry.defaultLocale || locale));
       }
       if (!initialData?.terms) {
         setTerms(matchedCountry.sampleTerms);
+      }
+      if (!initialData?.customerName && !isDashboard && matchedCountry.sampleClient) {
+        setCustomerName(matchedCountry.sampleClient.name);
+        setCustomerEmail(matchedCountry.sampleClient.email);
+        setCustomerCompany(matchedCountry.sampleClient.company);
       }
     }
   }
@@ -745,11 +793,23 @@ export function QuoteMaker({
       setGstType("cgst_sgst");
     }
     setGlobalCountry(cCode);
+    if (c.defaultLocale) {
+      setLocale(c.defaultLocale);
+      setGlobalLocale(c.defaultLocale);
+    }
     if (!initialData?.items?.length && !userEditedItemsRef.current) {
-      setItems(getDefaultSampleItems(c.code, c.defaultCurrency, locale));
+      setItems(getDefaultSampleItems(c.code, c.defaultCurrency, c.defaultLocale || locale));
     }
     if (!initialData?.terms) {
       setTerms(c.sampleTerms);
+    }
+    if (!initialData?.customerName && !isDashboard && c.sampleClient) {
+      setCustomerName(c.sampleClient.name);
+      setCustomerEmail(c.sampleClient.email);
+      setCustomerCompany(c.sampleClient.company);
+    }
+    if (!initialData?.vendorName && !organization?.name) {
+      setVendorName(c.code === "JP" ? "株式会社クラウドソリューションズ" : studio.defaultVendorName);
     }
     toast.success(`${c.flag} ${c.name} (${c.defaultCurrency}, ${c.tax.taxName} ${c.tax.defaultRate}%)`);
   }
