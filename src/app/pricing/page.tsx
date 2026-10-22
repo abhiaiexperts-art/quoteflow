@@ -66,11 +66,12 @@ export default function PricingPage() {
               <ul className="space-y-3 text-sm text-[var(--color-body)]">
                 {[
                   "Unlimited quote drafts in Quote Maker",
+                  "Free Tax Invoice Generator with live preview",
                   "AI Item Description Generator",
                   "AI Requirements-to-Quote Converter",
                   "GST, VAT & Multi-Currency calculation",
                   "Custom measurement units (Hours, Pcs, etc.)",
-                  "Live customer quotation preview",
+                  "Live customer quotation & invoice preview",
                   "No credit card or upfront sign-up needed",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2">
@@ -84,7 +85,7 @@ export default function PricingPage() {
               href="/#quote-maker"
               className="mt-8 flex items-center justify-center w-full h-11 rounded-[var(--radius-md)] bg-[var(--color-primary)] text-white text-sm font-semibold hover:bg-[var(--color-primary-hover)] transition-colors"
             >
-              Make a Quote Now
+              Make a Quote or Invoice
             </Link>
           </div>
 
@@ -106,7 +107,9 @@ export default function PricingPage() {
               </div>
               <ul className="space-y-3 text-sm text-[var(--color-body)]">
                 {[
-                  "Unlimited official PDF downloads (no watermark)",
+                  "Unlimited official PDF downloads (quotes & invoices)",
+                  "1-Click Quote-to-Invoice conversion",
+                  "Accounts receivable & payment status tracking",
                   "Direct client email delivery via Resend",
                   "Automated reminder follow-up sequences",
                   "Client acceptance portal with view tracking",

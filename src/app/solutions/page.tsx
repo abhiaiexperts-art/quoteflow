@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { Building2, Briefcase, Layers, ArrowRight, Sparkles } from "lucide-react";
+import { Building2, Briefcase, Layers, ArrowRight, Sparkles, Receipt } from "lucide-react";
 import { MarketingNavbar } from "@/components/navigation/marketing-navbar";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { QuoteCtaBanner } from "@/components/seo/quote-cta-banner";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Quotation Solutions for Businesses & Freelancers | QuoteFlow",
+  title: "Quotation & Invoicing Solutions for Businesses & Freelancers | QuoteFlow",
   description:
-    "Explore tailored quotation solutions for small businesses, freelancers, agencies, and contractors. Free plan available.",
+    "Explore tailored quotation and tax invoicing solutions for small businesses, freelancers, agencies, and contractors. Free plan available.",
   alternates: {
     canonical: "/solutions",
   },
@@ -27,6 +27,12 @@ export default function SolutionsHubPage() {
       slug: "/solutions/free-quotation-software-freelancers",
       icon: Briefcase,
       desc: "Create professional proposals, outline billable milestones, and get digital sign-offs quickly.",
+    },
+    {
+      title: "Tax Invoicing & Billing",
+      slug: "/tools/free-invoice-generator",
+      icon: Receipt,
+      desc: "Generate compliant tax invoices with live 2-way preview, GST/VAT breakdown, and payment terms.",
     },
     {
       title: "Contractors & Trades",
@@ -57,8 +63,8 @@ export default function SolutionsHubPage() {
         </p>
       </section>
 
-      <section className="px-4 sm:px-6 lg:px-8 py-8 max-w-5xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section className="px-4 sm:px-6 lg:px-8 py-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {solutions.map((s) => (
             <div
               key={s.slug}

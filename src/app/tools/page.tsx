@@ -7,7 +7,8 @@ import {
   Sparkles, 
   ArrowRight, 
   CheckCircle2,
-  TrendingUp
+  TrendingUp,
+  Receipt
 } from "lucide-react";
 import { MarketingNavbar } from "@/components/navigation/marketing-navbar";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
@@ -18,11 +19,12 @@ import { SchemaOrg, buildSoftwareAppSchema } from "@/components/seo/schema-org";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Free Quotation & Pricing Tools for Businesses | QuoteFlow",
+  title: "Free Quotation & Invoice Tools for Businesses | QuoteFlow",
   description:
-    "Free online business tools: quotation generator, markup calculator, margin calculator, and quote follow-up email generator. No signup required.",
+    "Free online business tools: quotation generator, invoice generator, markup calculator, margin calculator, and quote follow-up email generator. No signup required.",
   keywords: [
     "free quotation generator",
+    "free invoice generator",
     "free quote generator",
     "free markup calculator",
     "free margin calculator",
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Free Quotation & Pricing Tools | QuoteFlow",
     description:
-      "Suite of free calculators and generators for business proposals and cost estimating.",
+      "Suite of free calculators and generators for business proposals, tax invoices, and cost estimating.",
     url: "/tools",
     type: "website",
   },
@@ -43,6 +45,15 @@ export const metadata: Metadata = {
 
 export default function ToolsHubPage() {
   const tools = [
+    {
+      title: "Free Invoice Generator",
+      slug: "/tools/free-invoice-generator",
+      badge: "New Billing Tool",
+      icon: Receipt,
+      description:
+        "Create, calculate, and print professional tax invoices with live 2-way sync preview, automated GST/VAT math, and AI line item drafting.",
+      benefits: ["Instant PDF & Print export", "GST CGST/SGST & IGST support", "AI item drafting assistant"],
+    },
     {
       title: "Free Quotation Generator",
       slug: "/tools/free-quotation-generator",

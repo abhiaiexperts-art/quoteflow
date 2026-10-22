@@ -8,7 +8,8 @@ import {
   ShieldCheck, 
   Clock, 
   Zap, 
-  CheckCircle2 
+  CheckCircle2,
+  Receipt
 } from "lucide-react";
 import { MarketingNavbar } from "@/components/navigation/marketing-navbar";
 import { MarketingFooter } from "@/components/navigation/marketing-footer";
@@ -16,7 +17,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Features — QuoteFlow",
-  description: "Explore the features of QuoteFlow: AI quotation assistant, automated email follow-ups, client acceptance portal, and multi-tenant security.",
+  description: "Explore the features of QuoteFlow: AI quotation assistant, automated tax invoices, email follow-ups, client acceptance portal, and multi-tenant security.",
 };
 
 export default function FeaturesPage() {
@@ -31,6 +32,18 @@ export default function FeaturesPage() {
         "One-click description generator per line item",
         "Full requirement text to structured quote item extraction",
         "AI wording polisher for customer notes and payment terms",
+      ],
+    },
+    {
+      icon: Receipt,
+      title: "Full-Cycle Billing & Tax Invoicing",
+      subtitle: "Convert approved quotes into compliant tax invoices with 1 click",
+      description:
+        "Close the loop between proposal and payment. Generate standalone tax invoices or convert accepted quotations instantaneously. Features automated GST (CGST/SGST, IGST) or VAT calculations, custom payment terms (Net 15, Net 30), and banking instructions right on client-facing documents.",
+      bullets: [
+        "1-click quote-to-invoice conversion with zero duplicate data entry",
+        "Configurable payment terms, due date presets, and bank/UPI details",
+        "Accounts receivable tracking with live payment statuses (Draft, Unpaid, Paid, Overdue)",
       ],
     },
     {

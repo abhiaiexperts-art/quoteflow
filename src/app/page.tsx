@@ -4,9 +4,9 @@ import { HomeLanding } from "@/components/home/home-landing";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "QuoteFlow — AI Quotation Generator & Automated Follow-Up Software",
+  title: "QuoteFlow — AI Quotation & Tax Invoice Generator Software",
   description:
-    "Create professional client quotes in seconds with AI assistance, multi-currency support, digital signatures, and automated follow-ups.",
+    "Create professional client quotes and tax invoices in seconds with AI assistance, multi-currency support, digital signatures, and automated follow-ups.",
   ...buildInternationalMetadata({
     conceptKey: "home",
     currentLocale: "en",
@@ -44,7 +44,7 @@ export default async function HomePage() {
       "priceCurrency": "USD",
     },
     "description":
-      "QuoteFlow is an AI-powered quotation and automated follow-up SaaS platform for freelancers, agencies, and small businesses.",
+      "QuoteFlow is an AI-powered quotation, tax invoice generator, and automated follow-up SaaS platform for freelancers, agencies, and small businesses.",
   };
 
   return (

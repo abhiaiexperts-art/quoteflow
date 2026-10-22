@@ -163,6 +163,11 @@ export default function PandaDocComparisonPage() {
                 <td className="p-4 sm:p-5 text-emerald-600 font-semibold">Yes (page-by-page analytics)</td>
               </tr>
               <tr>
+                <td className="p-4 sm:p-5 font-semibold text-[var(--color-ink)]">Tax Invoicing & Billing</td>
+                <td className="p-4 sm:p-5 text-emerald-600 font-semibold">Yes — 1-click quote-to-invoice, GST/VAT breakdown & payment tracking</td>
+                <td className="p-4 sm:p-5 text-[var(--color-muted)]">Requires separate payment gateway integration or add-on</td>
+              </tr>
+              <tr>
                 <td className="p-4 sm:p-5 font-semibold text-[var(--color-ink)]">Enterprise CPQ / Salesforce Sync</td>
                 <td className="p-4 sm:p-5 text-[var(--color-muted)]">Lightweight / not applicable</td>
                 <td className="p-4 sm:p-5 text-emerald-600 font-semibold">Yes (Enterprise tier)</td>

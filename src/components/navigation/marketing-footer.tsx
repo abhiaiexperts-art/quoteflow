@@ -119,6 +119,11 @@ export function MarketingFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/tools/free-invoice-generator" className="hover:text-[var(--color-on-dark)] transition-colors">
+                  Free Invoice Generator
+                </Link>
+              </li>
+              <li>
                 <Link href="/compare/quoteflow-vs-pandadoc" className="hover:text-[var(--color-on-dark)] transition-colors">
                   QuoteFlow vs PandaDoc
                 </Link>

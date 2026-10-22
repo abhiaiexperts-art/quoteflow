@@ -207,13 +207,22 @@ export function InvoicesTable({ initialInvoices, defaultCurrency = "INR" }: Prop
                 Clear all filters
               </button>
             ) : (
-              <Link
-                href="/quotes"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] text-white text-xs font-medium hover:bg-[var(--color-primary-hover)] transition-colors"
-              >
-                <span>Go to Quotes</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <Link
+                  href="/invoices/new"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] text-white text-xs font-semibold hover:bg-[var(--color-primary-hover)] transition-colors shadow-xs"
+                >
+                  <Receipt className="w-3.5 h-3.5" />
+                  <span>Generate Invoice</span>
+                </Link>
+                <Link
+                  href="/quotes"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-md)] border border-[var(--color-hairline)] bg-[var(--color-surface-card)] text-[var(--color-ink)] text-xs font-medium hover:bg-[var(--color-dash-bg)] transition-colors"
+                >
+                  <span>Convert from Quote</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             )}
           </div>
         ) : (

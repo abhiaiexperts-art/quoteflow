@@ -64,13 +64,19 @@ export default async function InvoicesPage() {
             Manage billing, monitor receivables, and track paid invoices.
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Link
-            href="/quotes"
+            href="/invoices/new"
             className="inline-flex items-center gap-2 h-10 px-4 rounded-[var(--radius-md)] bg-[var(--color-primary)] text-[var(--color-on-primary)] text-sm font-medium hover:bg-[var(--color-primary-hover)] transition-colors self-start sm:self-auto shadow-xs"
           >
             <Plus className="w-4 h-4" />
-            <span>Generate from Quote</span>
+            <span>Generate Invoice</span>
+          </Link>
+          <Link
+            href="/quotes"
+            className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-[var(--radius-md)] border border-[var(--color-hairline)] bg-[var(--color-surface-card)] text-[var(--color-ink)] text-sm font-medium hover:bg-[var(--color-dash-bg)] transition-colors self-start sm:self-auto"
+          >
+            <span>From Quote</span>
           </Link>
         </div>
       </div>

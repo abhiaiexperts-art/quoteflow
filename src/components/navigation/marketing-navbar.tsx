@@ -104,6 +104,15 @@ export function MarketingNavbar({
             {t("navigation.tools")}
           </Link>
           <Link
+            href="/tools/free-invoice-generator"
+            className="hover:text-[var(--color-primary)] transition-colors inline-flex items-center gap-1.5"
+          >
+            <span>Invoices</span>
+            <span className="px-1.5 py-0.2 rounded-full text-[9px] font-extrabold uppercase bg-amber-400/20 text-amber-600 dark:text-amber-400 border border-amber-400/30">
+              New
+            </span>
+          </Link>
+          <Link
             href={pricingPath}
             className="hover:text-[var(--color-primary)] transition-colors"
           >
@@ -218,6 +227,19 @@ export function MarketingNavbar({
                   className="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-soft)] transition-colors"
                 >
                   <span>{t("navigation.tools")}</span>
+                  <ChevronRight className="w-4 h-4 text-[var(--color-muted)]" />
+                </Link>
+                <Link
+                  href="/tools/free-invoice-generator"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-soft)] transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    <span>Free Invoice Generator</span>
+                    <span className="px-1.5 py-0.2 rounded-full text-[9px] font-extrabold uppercase bg-amber-400/20 text-amber-600 dark:text-amber-400">
+                      New
+                    </span>
+                  </span>
                   <ChevronRight className="w-4 h-4 text-[var(--color-muted)]" />
                 </Link>
                 <Link

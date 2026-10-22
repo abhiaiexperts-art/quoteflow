@@ -154,7 +154,7 @@ export default async function InvoiceDetailPage({ params }: Props) {
                   </span>
                 </p>
               )}
-              {invoice.quote && (
+              {invoice.quote && !invoice.quote.quote_number.startsWith("INV-REF-") && (
                 <p>
                   <span className="text-[var(--color-ink-light)]">Reference Quote:</span>{" "}
                   <span className="font-mono text-[var(--color-ink)]">

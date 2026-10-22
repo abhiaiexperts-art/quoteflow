@@ -1,8 +1,10 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Sparkles, ArrowRight, ShieldCheck, Zap, Globe, FileText, Mail, BarChart3, Check } from "lucide-react";
+import { Sparkles, ArrowRight, ShieldCheck, Zap, Globe, FileText, Mail, BarChart3, Check, Receipt } from "lucide-react";
 import { QuoteMaker } from "@/components/quotes/quote-maker";
+import { InvoiceMaker } from "@/components/invoices/invoice-maker";
 import { MarketingNavbar } from "@/components/navigation/marketing-navbar";
 import { MarketingFooter } from "@/components/navigation/marketing-footer";
 import { useTranslation, useLocale } from "@/lib/i18n/context";
@@ -16,6 +18,16 @@ interface Props {
 export function HomeLanding({ user }: Props) {
   const { t, locale } = useTranslation();
   const { country, setCountry } = useCountry();
+  const [activeStudio, setActiveStudio] = useState<"quote" | "invoice">("quote");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const hash = window.location.hash;
+      if (hash === "#invoice-generator" || hash === "#invoice-maker") {
+        setActiveStudio("invoice");
+      }
+    }
+  }, []);
 
   const seoLandingLink = getLocalizedPath("free-quotation-software", locale);
 
@@ -45,37 +57,85 @@ export function HomeLanding({ user }: Props) {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-md mx-auto sm:max-w-none px-4">
             <Link
               href="#quote-maker"
-              className="inline-flex items-center justify-center gap-2 h-12 w-full sm:w-auto px-8 rounded-[var(--radius-md)] bg-[var(--color-primary)] text-[var(--color-on-primary)] text-sm font-medium hover:bg-[var(--color-primary-hover)] transition-colors shadow-sm"
+              onClick={() => setActiveStudio("quote")}
+              className="inline-flex items-center justify-center gap-2 h-12 w-full sm:w-auto px-7 rounded-[var(--radius-md)] bg-[var(--color-primary)] text-[var(--color-on-primary)] text-sm font-semibold hover:bg-[var(--color-primary-hover)] transition-colors shadow-sm"
             >
-              {t("landing.ctaPrimary")}
+              <FileText className="w-4 h-4" />
+              <span>{t("landing.ctaPrimary")}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
+              href="#quote-maker"
+              onClick={() => setActiveStudio("invoice")}
+              className="inline-flex items-center justify-center gap-2 h-12 w-full sm:w-auto px-7 rounded-[var(--radius-md)] bg-[var(--color-surface-card)] text-[var(--color-ink)] text-sm font-semibold border border-[var(--color-hairline)] hover:bg-[var(--color-surface-soft)] hover:text-[var(--color-primary)] transition-all shadow-xs"
+            >
+              <Receipt className="w-4 h-4 text-[var(--color-primary)]" />
+              <span>Generate Tax Invoice</span>
+            </Link>
+            <Link
               href={seoLandingLink}
-              className="inline-flex items-center justify-center h-12 w-full sm:w-auto px-8 rounded-[var(--radius-md)] bg-[var(--color-surface-card)] text-[var(--color-ink)] text-sm font-semibold border border-[var(--color-hairline)] hover:bg-[var(--color-surface-soft)] hover:text-[var(--color-primary)] transition-all shadow-xs"
+              className="inline-flex items-center justify-center h-12 w-full sm:w-auto px-6 rounded-[var(--radius-md)] bg-transparent text-[var(--color-muted)] hover:text-[var(--color-ink)] text-sm font-medium transition-colors"
             >
               {t("navigation.freeQuoteSoftware")}
             </Link>
           </div>
+
+          <p className="mt-4 text-xs text-[var(--color-muted)]">
+            ✨ Professional Quotes & Tax Invoices • Real-Time 2-Way Preview • Automated GST / Multi-Currency • Zero Sign-Up Required
+          </p>
         </div>
       </section>
 
-      {/* Interactive Free Trial QuoteMaker Section */}
+      {/* Interactive Free Trial QuoteMaker / InvoiceMaker Studio Section */}
       <section
         id="quote-maker"
         className="scroll-mt-16 px-4 sm:px-6 lg:px-8 py-16 lg:py-24 bg-[var(--color-surface-soft)]/60 dark:bg-[var(--color-surface-soft)]/20 border-y border-[var(--color-hairline)]"
       >
         <span id="try" className="scroll-mt-16 block" />
+        <span id="invoice-maker" className="scroll-mt-16 block" />
+        <span id="invoice-generator" className="scroll-mt-16 block" />
         <div className="max-w-6xl mx-auto space-y-8">
-          <div className="text-center max-w-3xl mx-auto">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary)] text-xs font-semibold tracking-wide uppercase mb-3 border border-[var(--color-primary)]/20">
-              {t("quotes.preview")}
-            </span>
-            <h2 className="display-lg mb-3 text-2xl sm:text-3xl font-bold text-[var(--color-ink)]">
-              {t("landing.featuresTitle")}
+          <div className="text-center max-w-3xl mx-auto space-y-4">
+            {/* Mode Switcher Tabs */}
+            <div className="flex items-center justify-center">
+              <div className="inline-flex p-1.5 rounded-2xl border border-[var(--color-hairline)] bg-[var(--color-surface-card)] shadow-xs">
+                <button
+                  type="button"
+                  onClick={() => setActiveStudio("quote")}
+                  className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    activeStudio === "quote"
+                      ? "bg-[var(--color-primary)] text-white shadow-xs"
+                      : "text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+                  }`}
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>Quotation Maker</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveStudio("invoice")}
+                  className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    activeStudio === "invoice"
+                      ? "bg-[var(--color-primary)] text-white shadow-xs"
+                      : "text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+                  }`}
+                >
+                  <Receipt className="w-4 h-4" />
+                  <span>Tax Invoice Generator</span>
+                  <span className="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold uppercase bg-amber-400 text-amber-950">
+                    New
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <h2 className="display-lg text-2xl sm:text-3xl font-bold text-[var(--color-ink)]">
+              {activeStudio === "quote" ? "Interactive Quotation Studio" : "Interactive Tax Invoice Studio"}
             </h2>
-            <p className="text-sm text-[var(--color-muted)] mt-2">
-              {t("landing.featuresSubtitle")}
+            <p className="text-sm text-[var(--color-muted)]">
+              {activeStudio === "quote"
+                ? "Draft, calculate, and preview complete quotations in real-time. Export watermark-free PDFs or send to clients with 1-click."
+                : "Create, itemize, and print compliant business tax invoices with GST/VAT breakdown, banking instructions, and payment terms."}
             </p>
           </div>
 
@@ -115,7 +175,13 @@ export function HomeLanding({ user }: Props) {
           </div>
 
           <div className="bg-[var(--color-surface-card)] rounded-2xl border border-[var(--color-hairline)] shadow-[var(--shadow-sm)] overflow-hidden">
-            <QuoteMaker initialUser={user} />
+            {activeStudio === "quote" ? (
+              <QuoteMaker initialUser={user} />
+            ) : (
+              <div className="p-4 sm:p-6">
+                <InvoiceMaker isDashboard={false} />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -132,7 +198,7 @@ export function HomeLanding({ user }: Props) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
             <div className="p-6 rounded-2xl border border-[var(--color-hairline)] bg-[var(--color-surface-card)] space-y-3">
               <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 flex items-center justify-center">
                 <Zap className="w-5 h-5" />
@@ -151,6 +217,16 @@ export function HomeLanding({ user }: Props) {
 
             <div className="p-6 rounded-2xl border border-[var(--color-hairline)] bg-[var(--color-surface-card)] space-y-3">
               <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center">
+                <Receipt className="w-5 h-5" />
+              </div>
+              <h3 className="font-bold text-base text-[var(--color-ink)]">Tax Invoicing & Billing</h3>
+              <p className="text-xs text-[var(--color-muted)] leading-relaxed">
+                1-click conversion from accepted quotes to compliant GST/VAT tax invoices. Track receivables, due dates, and paid settlements.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl border border-[var(--color-hairline)] bg-[var(--color-surface-card)] space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 flex items-center justify-center">
                 <Sparkles className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-base text-[var(--color-ink)]">{t("landing.autoFollowUps")}</h3>
@@ -230,6 +306,10 @@ export function HomeLanding({ user }: Props) {
         <div className="space-y-4">
           {[
             { q: t("faq.question1"), a: t("faq.answer1") },
+            {
+              q: "Can I generate invoices and convert accepted quotes to tax invoices?",
+              a: "Yes! QuoteFlow has a complete built-in Tax Invoice Generator. You can draft standalone invoices with banking details, payment terms (Net 15, Net 30, Due Upon Receipt), and automatic GST/VAT breakdowns. When a client accepts your quotation, convert it into an invoice with 1 click."
+            },
             { q: t("faq.question2"), a: t("faq.answer2") },
             { q: t("faq.question3"), a: t("faq.answer3") },
             { q: t("faq.question4"), a: t("faq.answer4") },
